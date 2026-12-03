@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Every domain, URL, email and download detail for the site lives here.
  * Change values in this file only; components read from it.
  */
@@ -21,7 +21,7 @@ export const site = {
   downloadVersion: "0.1.0",
   downloadSizeMB: 4,
   /** SHA-256 of the current vatt.exe. "TODO" hides the value on the download page. */
-  downloadSha256: "81594ac85181a5106b383fc1a69705d9515243b8532310be4e862118a7153742",
+  downloadSha256: "b8ca94936fab6a3273c1b46b5aaa7c6a53b9c5a4638a6a08fdf5f3e5b978b4a9",
 
   // TODO(owner): replace with the real contact address before launch.
   contactEmail: "hello@trademint.online",
