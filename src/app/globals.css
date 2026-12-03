@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f6f2;
+  --bg-elev: #ffffff;
+  --bg-sunk: #eeece6;
+  --line: #dcd9d0;
+  --fg: #15161a;
+  --fg-muted: #555a63;
+  --accent: #ffb224;          /* electric amber, used as a fill */
+  --accent-ink: #1b1300;      /* text on amber */
+  --accent-text: #8a5200;     /* amber-ish text that passes AA on light bg */
+  --accent-soft: #fff1d6;
+  --danger: #c92a1e;
+  --danger-ink: #ffffff;
+  --ok: #1d7a3e;
+  --mock-bg: #101216;
+  --mock-fg: #eceae4;
+
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0c0e;
+    --bg-elev: #14161a;
+    --bg-sunk: #08090a;
+    --line: #2a2e35;
+    --fg: #eceae4;
+    --fg-muted: #a6aab2;
+    --accent: #ffb224;
+    --accent-ink: #1b1300;
+    --accent-text: #ffc24f;
+    --accent-soft: #2a1f08;
+    --danger: #e0352a;
+    --danger-ink: #ffffff;
+    --ok: #4cc47a;
+    --mock-bg: #08090a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunk: var(--bg-sunk);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-ok: var(--ok);
+  --color-mock: var(--mock-bg);
+  --color-mock-fg: var(--mock-fg);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-code);
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover {
+    background: #ffc24f;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover {
+    border-color: var(--fg-muted);
+    background: var(--bg-elev);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .eyebrow {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+
+  .link {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .prose-vatt p,
+  .prose-vatt li {
+    color: var(--fg-muted);
+    line-height: 1.7;
+  }
+  .prose-vatt h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--fg);
+  }
+  .prose-vatt h3 {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--fg);
+  }
+  .prose-vatt p + p {
+    margin-top: 0.875rem;
+  }
+  .prose-vatt ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .prose-vatt ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .prose-vatt li + li {
+    margin-top: 0.375rem;
+  }
+  .prose-vatt strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .kbd {
+    font-family: var(--font-code);
+    font-size: 0.8125em;
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 0.3rem;
+    background: var(--bg-elev);
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+  }
+
+  dialog.vatt-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--bg-elev);
+    color: var(--fg);
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+  }
+  dialog.vatt-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 1rem;
+  }
+  .field:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+/* ---------- Hero mock "connect" animation ---------- */
+/*
+  Sequence: password dots fill one by one, the Connect button pulses,
+  then the remote screen fades in and the session bar slides down.
+  With reduced motion, the final (connected) state shows immediately.
+*/
+.mock-dot {
+  background: transparent;
+  border: 1.5px solid #5b6070;
+}
+.mock-remote {
+  opacity: 1;
+}
+.mock-sessionbar {
+  transform: none;
+  opacity: 1;
+}
+.mock-status-waiting {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mock-dot {
+    animation: dot-fill 0.18s ease-out forwards;
+    animation-delay: calc(0.6s + var(--i) * 0.12s);
+  }
+  .mock-connect {
+    animation: connect-press 0.5s ease-out 2.3s both;
+  }
+  .mock-remote {
+    opacity: 0;
+    animation: fade-in 0.7s ease-out 2.8s forwards;
+  }
+  .mock-sessionbar {
+    opacity: 0;
+    transform: translateY(-100%);
+    animation: slide-down 0.45s ease-out 3.3s forwards;
+  }
+  .mock-status-waiting {
+    display: inline;
+    animation: fade-out 0.2s linear 2.7s forwards;
+  }
+  .mock-status-connected {
+    opacity: 0;
+    animation: fade-in 0.3s ease-out 2.8s forwards;
+  }
+  .mock-cursor {
+    animation: cursor-move 6s ease-in-out 3.6s infinite;
+  }
+  .fade-up {
+    animation: fade-up 0.6s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock-dot {
+    background: #ffb224;
+    border-color: #ffb224;
+  }
+}
+
+@keyframes dot-fill {
+  to {
+    background: #ffb224;
+    border-color: #ffb224;
+  }
+}
+@keyframes connect-press {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); box-shadow: 0 0 0 0 rgb(255 178 36 / 0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 0 10px rgb(255 178 36 / 0); }
+}
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes slide-down {
+  to { opacity: 1; transform: none; }
+}
+@keyframes cursor-move {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(38px, 18px); }
+  60% { transform: translate(-22px, 30px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
