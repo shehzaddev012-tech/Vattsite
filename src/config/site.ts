@@ -21,7 +21,7 @@ export const site = {
   downloadVersion: "0.1.0",
   downloadSizeMB: 4,
   /** SHA-256 of the current vatt.exe. "TODO" hides the value on the download page. */
-  downloadSha256: "6a44d3d6587e61d041ed62d3650628644e0a57f9409527648ded557c345ee7b4",
+  downloadSha256: "9a62daf9ef542075c9d1d24417eb3bebeb905343089fb9ce0cc1490a92a1a48a",
 
   // TODO(owner): replace with the real contact address before launch.
   contactEmail: "hello@trademint.online",
