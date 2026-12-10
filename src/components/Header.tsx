@@ -7,7 +7,6 @@ import { Wordmark } from "./Logo";
 
 export const navItems = [
   { href: "/features/", label: "Features" },
-  { href: "/meetings/", label: "Meetings" },
   { href: "/security/", label: "Security" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/help/", label: "Help" },
@@ -36,7 +35,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Vatt home" className="rounded-md">
+        <Link href="/" aria-label="Sky Bridge home" className="rounded-md">
           <Wordmark />
         </Link>
 

@@ -4,8 +4,8 @@
  */
 export const site = {
   /** Product name. */
-  name: "Vatt",
-  /** Company that makes Vatt. */
+  name: "Sky Bridge",
+  /** Company that makes Sky Bridge. */
   company: "Reborn",
   /** Company website ("made by Reborn" links go here). */
   companyUrl: "https://reborn.trademint.online",
@@ -21,7 +21,7 @@ export const site = {
   downloadVersion: "0.1.0",
   downloadSizeMB: 4,
   /** SHA-256 of the current vatt.exe. "TODO" hides the value on the download page. */
-  downloadSha256: "817e79849f6318d6eee53ee8653511fdd7e42a4261990c14048fd2585a9871e5",
+  downloadSha256: "2e3f4bf0419a8d22bd9edc404858d7978a1cb2403911e70fda579e35abaaad8d",
 
   // TODO(owner): replace with the real contact address before launch.
   contactEmail: "hello@trademint.online",
@@ -47,9 +47,9 @@ export const site = {
   vbCableUrl: "https://vb-audio.com/Cable/",
 
   /** Short descriptions reused in metadata. */
-  tagline: "Remote desktop that stays quick on slow internet, stays private, and joins your meetings.",
+  tagline: "Remote desktop that stays quick on slow internet, and stays private.",
   description:
-    "Vatt is a small, end-to-end encrypted remote desktop app for Windows. No installer, no sign-up. Responsive on slow internet, and it can bring your sound, microphone and camera into a meeting running on the other computer.",
+    "Sky Bridge is a small, end-to-end encrypted remote desktop app for Windows. No installer, no sign-up. Responsive on slow internet, with clipboard sync, file transfer and multi-monitor support.",
 } as const;
 
 export type Site = typeof site;

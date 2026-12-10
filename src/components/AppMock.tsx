@@ -1,5 +1,5 @@
 /**
- * Stylised mock of the Vatt window, built in HTML/CSS (no screenshots).
+ * Stylised mock of the Sky Bridge window, built in HTML/CSS (no screenshots).
  * Animation (CSS only, see globals.css): the password dots fill, Connect is
  * pressed, then the remote screen fades in and the session bar appears on the
  * other person's screen. Reduced motion shows the connected state directly.
@@ -17,7 +17,7 @@ export function AppMock() {
               <rect width="32" height="32" rx="7" fill="#1b1e23" />
               <path d="M7.5 8.5 L16 24 L24.5 8.5" fill="none" stroke="#ffb224" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Vatt
+            Sky Bridge
           </div>
           <div className="flex gap-3 text-[#6b707b]">
             <span className="block h-0.5 w-3 translate-y-1.5 bg-current" />

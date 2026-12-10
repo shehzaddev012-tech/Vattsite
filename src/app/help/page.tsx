@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Help",
   description:
-    "Getting started with Vatt, and fixes for common problems: ID not online, wrong password, Windows warning, no sound into the meeting, camera not listed.",
+    "Getting started with Sky Bridge, and fixes for common problems: ID not online, wrong password, Windows warning, no sound into the meeting.",
   path: "/help/",
 });
 
@@ -17,7 +17,7 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
     title: "“ID not online”",
     body: (
       <ul>
-        <li>Make sure Vatt is open on the other computer. Turning on “start with Windows” there keeps it ready after a restart, and the tray icon shows it is running.</li>
+        <li>Make sure Sky Bridge is open on the other computer. Turning on “start with Windows” there keeps it ready after a restart, and the tray icon shows it is running.</li>
         <li>Check the 9-digit ID again. Ask them to use the copy button and send it as text.</li>
         <li>Check that both computers are connected to the internet.</li>
       </ul>
@@ -28,10 +28,10 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
     title: "“Wrong password”",
     body: (
       <ul>
-        <li>The password is 12 characters, made by Vatt. Copy and paste it instead of typing it from a photo or a call.</li>
+        <li>The password is 12 characters, made by Sky Bridge. Copy and paste it instead of typing it from a photo or a call.</li>
         <li>
-          After <strong>five wrong passwords in a row</strong>, Vatt replaces the password automatically. Ask the other
-          person for the new one shown in their Vatt window.
+          After <strong>five wrong passwords in a row</strong>, Sky Bridge replaces the password automatically. Ask the other
+          person for the new one shown in their Sky Bridge window.
         </li>
       </ul>
     ),
@@ -42,11 +42,11 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          Vatt is new and not yet code-signed, so Windows SmartScreen may show “Windows protected your PC”. Click{" "}
+          Sky Bridge is new and not yet code-signed, so Windows SmartScreen may show “Windows protected your PC”. Click{" "}
           <strong>More info</strong>, then <strong>Run anyway</strong>.
         </p>
         <p>
-          Only download Vatt from the <Link href="/download/" className="link">download page</Link>, where you can also
+          Only download Sky Bridge from the <Link href="/download/" className="link">download page</Link>, where you can also
           check the SHA-256 checksum when it is published.
         </p>
       </>
@@ -70,17 +70,6 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
       </ul>
     ),
   },
-  {
-    id: "camera",
-    title: "Camera not listed",
-    body: (
-      <ul>
-        <li>“Vatt Camera” needs <strong>Windows 11</strong> on the remote computer.</li>
-        <li>Use the <strong>Install Vatt Camera</strong> button in Vatt once on the remote computer.</li>
-        <li>In the meeting app there, choose <strong>“Vatt Camera”</strong> as the camera. If the app was already open, close and reopen it.</li>
-      </ul>
-    ),
-  },
 ];
 
 export default function HelpPage() {
@@ -97,7 +86,7 @@ export default function HelpPage() {
               <Steps
                 items={[
                   {
-                    title: "Download and open Vatt on both computers",
+                    title: "Download and open Sky Bridge on both computers",
                     body: (
                       <>
                         Get it from the <Link href="/download/" className="link">download page</Link>. No installer, no

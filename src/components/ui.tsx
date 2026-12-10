@@ -52,8 +52,8 @@ export function PlatformBadges({ withNotify = false }: { withNotify?: boolean })
               os={os}
               plan="free"
               source="notify"
-              title={`Notify me when Vatt for ${os} is ready`}
-              subtitle={`Vatt for ${os} is coming soon. Leave your email and we will tell you when it is available.`}
+              title={`Notify me when Sky Bridge for ${os} is ready`}
+              subtitle={`Sky Bridge for ${os} is coming soon. Leave your email and we will tell you when it is available.`}
               className="link text-sm font-medium"
             />
           )}

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy (draft)",
-  description: `Draft privacy policy for Vatt by ${site.company}. To be reviewed.`,
+  description: `Draft privacy policy for Sky Bridge by ${site.company}. To be reviewed.`,
   path: "/privacy/",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy">
       <p>
-        This policy explains what {site.company} (“we”) collects through this website and the Vatt app. Questions:{" "}
+        This policy explains what {site.company} (“we”) collects through this website and the Sky Bridge app. Questions:{" "}
         <a href={`mailto:${site.contactEmail}`} className="link">
           {site.contactEmail}
         </a>
@@ -33,15 +33,15 @@ export default function PrivacyPage() {
         enter. {site.waitlistEndpoint
           ? "The form is delivered to us through a form service."
           : "The form opens your email app, and we receive the email you send."}{" "}
-        We use these details only to email you about Vatt, and you can ask us to delete them at any time.
+        We use these details only to email you about Sky Bridge, and you can ask us to delete them at any time.
       </p>
 
-      <h2>The Vatt app</h2>
+      <h2>The Sky Bridge app</h2>
       <p>
-        Vatt sessions are end-to-end encrypted. The relay server that connects two computers sees which IDs connect to
+        Sky Bridge sessions are end-to-end encrypted. The relay server that connects two computers sees which IDs connect to
         each other and when. It never sees screen or sound content, and it cannot read the session or guess the password.
       </p>
-      <p>Vatt does not require an account, so we do not hold a user profile for you.</p>
+      <p>Sky Bridge does not require an account, so we do not hold a user profile for you.</p>
 
       <h2>Your rights</h2>
       <p>

@@ -5,7 +5,6 @@ import { Wordmark } from "./Logo";
 const product = [
   { href: "/download/", label: "Download" },
   { href: "/features/", label: "Features" },
-  { href: "/meetings/", label: "Meeting mode" },
   { href: "/security/", label: "Security" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/help/", label: "Help" },
@@ -24,7 +23,7 @@ export function Footer() {
         <div className="lg:col-span-2">
           <Wordmark />
           <p className="mt-4 max-w-sm text-sm text-muted">
-            Vatt is a product of{" "}
+            Sky Bridge is a product of{" "}
             <a href={site.companyUrl} className="link">
               {site.company}
             </a>
@@ -64,7 +63,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="container-x py-5 text-xs text-muted">
-          © {year} {site.company}. Vatt {site.downloadVersion} for Windows.
+          © {year} {site.company}. Sky Bridge {site.downloadVersion} for Windows.
         </p>
       </div>
     </footer>

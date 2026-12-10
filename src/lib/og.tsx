@@ -8,10 +8,9 @@ export const ogSize = { width: 1200, height: 630 };
  * by src/app/og/[image]/route.tsx.
  */
 export const ogPages = {
-  home: ["Remote desktop that keeps up on slow internet.", "Private, end-to-end encrypted, and ready for meetings."],
-  download: ["Download Vatt for Windows", "One small .exe, about 4 MB. No installer, no sign-up."],
+  home: ["Remote desktop that keeps up on slow internet.", "Private and end-to-end encrypted."],
+  download: ["Download Sky Bridge for Windows", "One small .exe, about 4 MB. No installer, no sign-up."],
   features: ["Features", "Responsive on slow links. Encrypted. Consent first."],
-  meetings: ["Meeting mode", "Hear, speak and appear in a meeting running on the other computer."],
   security: ["Security", "End-to-end encrypted. Consent first. The person at the computer stays in control."],
   pricing: ["Pricing", "Payments open soon. Join the waitlist and we will email you first."],
   help: ["Help", "Getting started and troubleshooting."],

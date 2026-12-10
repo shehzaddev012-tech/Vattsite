@@ -89,7 +89,7 @@ export const pricingFaq: { q: string; a: string }[] = [
     a: "Not yet. Payments open soon. Join the waitlist and we will email you first.",
   },
   {
-    q: "Can I use Vatt today?",
+    q: "Can I use Sky Bridge today?",
     a: "Yes. The Windows app is available to download now, with no sign-up.",
   },
   {

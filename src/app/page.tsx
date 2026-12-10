@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AppMock } from "@/components/AppMock";
-import { MeetingDiagram } from "@/components/MeetingDiagram";
 import { ArrowLink, DownloadButton, Icon, PlatformBadges, SectionHeading, type IconName } from "@/components/ui";
 import { formatPrice, plans, pricingNote } from "@/config/pricing";
 import { site } from "@/config/site";
@@ -20,7 +19,7 @@ const features: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "speed",
     title: "Quick on slow internet",
-    body: "Mouse, keyboard and sound go ahead of screen updates. Vatt keeps queues short, so clicks stay responsive even on about 1 Mbit/s.",
+    body: "Mouse, keyboard and sound go ahead of screen updates. Sky Bridge keeps queues short, so clicks stay responsive even on about 1 Mbit/s.",
   },
   {
     icon: "lock",
@@ -89,7 +88,7 @@ export default function Home() {
           <SectionHeading eyebrow="How it works" title="Three steps. No accounts." />
           <ol className="mt-10 grid gap-5 md:grid-cols-3" id="how-steps">
             {[
-              { t: "Open Vatt", b: "Run vatt.exe on both computers. Each one shows its own ID and password." },
+              { t: "Open Sky Bridge", b: "Run vatt.exe on both computers. Each one shows its own ID and password." },
               { t: "Share ID and password", b: "Copy them with one click and send them. The other person types them in and presses Connect." },
               { t: "They click Yes", b: "Nothing is shared until the person at that computer agrees. Then you see and control their screen." },
             ].map((s, i) => (
@@ -129,49 +128,33 @@ export default function Home() {
 
       {/* Meeting mode */}
       <section className="relative overflow-hidden border-y border-line bg-sunk py-24" aria-labelledby="meet-title">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow">Meeting mode</p>
-            <h2 id="meet-title" className="mt-2 text-3xl font-extrabold sm:text-4xl">
-              Take part in a meeting that runs on the other computer.
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              The Zoom, Teams or Meet call is open over there. With Vatt you are in it from here.
-            </p>
-            <ul className="mt-8 space-y-5">
-              <li className="flex gap-4">
-                <Icon name="sound" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
-                <div>
-                  <h3 className="font-bold">Hear it</h3>
-                  <p className="text-muted">The remote computer’s sound plays on your computer.</p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <Icon name="mic" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
-                <div>
-                  <h3 className="font-bold">Speak into it</h3>
-                  <p className="text-muted">
-                    Your microphone, with echo cancellation and noise suppression. Needs the free VB-Cable
-                    installed once on the remote computer.
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <Icon name="camera" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
-                <div>
-                  <h3 className="font-bold">Appear in it</h3>
-                  <p className="text-muted">
-                    Your webcam shows up there as “Vatt Camera”. Needs Windows 11 and a one-time camera install
-                    on the remote computer.
-                  </p>
-                </div>
-              </li>
-            </ul>
-            <div className="mt-8">
-              <ArrowLink href="/meetings/">How to set up meeting mode</ArrowLink>
-            </div>
-          </div>
-          <MeetingDiagram />
+        <div className="container-x max-w-2xl">
+          <p className="eyebrow">Meeting mode</p>
+          <h2 id="meet-title" className="mt-2 text-3xl font-extrabold sm:text-4xl">
+            Hear and speak into a meeting that runs on the other computer.
+          </h2>
+          <p className="mt-4 text-lg text-muted">
+            The Zoom, Teams or Meet call is open over there. With Sky Bridge you are in it from here.
+          </p>
+          <ul className="mt-8 space-y-5">
+            <li className="flex gap-4">
+              <Icon name="sound" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
+              <div>
+                <h3 className="font-bold">Hear it</h3>
+                <p className="text-muted">The remote computer’s sound plays on your computer.</p>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <Icon name="mic" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
+              <div>
+                <h3 className="font-bold">Speak into it</h3>
+                <p className="text-muted">
+                  Your microphone, with echo cancellation and noise suppression. Needs the free VB-Cable
+                  installed once on the remote computer.
+                </p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -184,18 +167,18 @@ export default function Home() {
               The person at the computer stays in charge.
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Vatt is built so that nobody gets in by accident, and nobody stays in unnoticed.
+              Sky Bridge is built so that nobody gets in by accident, and nobody stays in unnoticed.
             </p>
             <div className="mt-6">
-              <ArrowLink href="/security/">How Vatt protects you</ArrowLink>
+              <ArrowLink href="/security/">How Sky Bridge protects you</ArrowLink>
             </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
-              { i: "key" as const, t: "Strong passwords only", b: "Vatt generates a 12-character password. Nobody can pick a weak one." },
+              { i: "key" as const, t: "Strong passwords only", b: "Sky Bridge generates a 12-character password. Nobody can pick a weak one." },
               { i: "lock" as const, t: "Encrypted end to end", b: "Noise protocol, with the password stretched by Argon2 into the key." },
               { i: "hand" as const, t: "Local input wins", b: "Your own mouse and keyboard always take priority over the remote person." },
-              { i: "refresh" as const, t: "Guessing stops itself", b: "Five wrong passwords in a row and Vatt replaces the password." },
+              { i: "refresh" as const, t: "Guessing stops itself", b: "Five wrong passwords in a row and Sky Bridge replaces the password." },
             ].map((x) => (
               <li key={x.t} className="card p-5">
                 <Icon name={x.i} className="h-6 w-6 text-accent-text" />
@@ -232,7 +215,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-t border-line bg-mock py-24 text-mock-fg">
         <div className="container-x relative text-center">
           <h2 className="mx-auto max-w-2xl text-3xl font-extrabold sm:text-5xl">
-            Download Vatt. Share an ID. Connect.
+            Download Sky Bridge. Share an ID. Connect.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-[#a6aab2]">
             {site.downloadSizeMB} MB, Windows 10 and 11, version {site.downloadVersion}. No installer, no sign-up.
@@ -248,7 +231,7 @@ export default function Home() {
             <a href={site.companyUrl} className="font-semibold text-[#ffc24f] underline underline-offset-4">
               {site.company}
             </a>
-            . Vatt is our first product.
+            . Sky Bridge is our first product.
           </p>
         </div>
       </section>

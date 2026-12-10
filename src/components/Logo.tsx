@@ -1,7 +1,7 @@
 type IconProps = { size?: number; className?: string; title?: string };
 
 /**
- * Vatt icon: a heavy "V" in electric amber on a near-black tile.
+ * Sky Bridge icon: a heavy "V" in electric amber on a near-black tile.
  * Designed on a 32-unit grid so it stays legible at 16 px.
  */
 export function VattIcon({ size = 32, className, title }: IconProps) {
@@ -28,13 +28,13 @@ export function VattIcon({ size = 32, className, title }: IconProps) {
   );
 }
 
-/** Icon plus the "vatt" wordmark. */
+/** Icon plus the "Sky Bridge" wordmark. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
       <VattIcon size={28} />
       <span className="font-display text-[1.375rem] leading-none font-extrabold tracking-[-0.04em] text-fg">
-        vatt
+        Sky Bridge
       </span>
     </span>
   );

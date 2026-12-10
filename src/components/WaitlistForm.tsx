@@ -59,7 +59,7 @@ export function WaitlistForm({ defaultPlan = "pro", defaultOs = "Windows", sourc
     };
 
     if (!site.waitlistEndpoint) {
-      const subject = `Vatt ${source === "notify" ? "notify me" : "waitlist"}: ${payload.plan} (${payload.os})`;
+      const subject = `Sky Bridge ${source === "notify" ? "notify me" : "waitlist"}: ${payload.plan} (${payload.os})`;
       const body = `Name: ${payload.name}\nEmail: ${payload.email}\nPlan: ${payload.plan}\nOperating system: ${payload.os}\n`;
       const href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = href;
@@ -93,7 +93,7 @@ export function WaitlistForm({ defaultPlan = "pro", defaultOs = "Windows", sourc
           <p className="mt-3 text-sm">
             <a
               className="link"
-              href={`mailto:${site.contactEmail}?subject=${encodeURIComponent("Vatt waitlist")}`}
+              href={`mailto:${site.contactEmail}?subject=${encodeURIComponent("Sky Bridge waitlist")}`}
             >
               Open email again
             </a>
@@ -202,7 +202,7 @@ export function WaitlistForm({ defaultPlan = "pro", defaultOs = "Windows", sourc
         {status === "sending" ? "Sending…" : submitLabel}
       </button>
       <p className="text-xs text-muted">
-        We only use these details to email you about Vatt. No payment is taken.
+        We only use these details to email you about Sky Bridge. No payment is taken.
         {!site.waitlistEndpoint && " Submitting opens your email app."}
       </p>
     </form>

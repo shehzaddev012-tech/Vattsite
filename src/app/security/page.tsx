@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Security",
   description:
-    "How Vatt protects a session: generated passwords, end-to-end encryption with Noise and Argon2, consent before access, a visible session bar, local priority, and automatic password change.",
+    "How Sky Bridge protects a session: generated passwords, end-to-end encryption with Noise and Argon2, consent before access, a visible session bar, local priority, and automatic password change.",
   path: "/security/",
 });
 
@@ -14,11 +14,11 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
   {
     id: "id-password",
     icon: "key",
-    title: "An ID and a password, made by Vatt",
+    title: "An ID and a password, made by Sky Bridge",
     body: (
       <>
         <p>
-          Each computer gets a <strong>9-digit ID</strong> and a <strong>12-character password</strong>. Vatt
+          Each computer gets a <strong>9-digit ID</strong> and a <strong>12-character password</strong>. Sky Bridge
           generates both. You cannot set a weak password, because you do not choose it.
         </p>
         <p>To connect, the other person needs both: they type the ID and password and press Connect.</p>
@@ -53,7 +53,7 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
           control it.
         </p>
         <p>
-          Unattended access, where no prompt appears, is an opt-in setting. It is off unless you turn it on, and Vatt
+          Unattended access, where no prompt appears, is an opt-in setting. It is off unless you turn it on, and Sky Bridge
           shows a warning when you do.
         </p>
       </>
@@ -91,7 +91,7 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
     title: "Guessing stops itself",
     body: (
       <p>
-        After <strong>five wrong passwords in a row</strong>, Vatt automatically replaces the password. Anyone trying
+        After <strong>five wrong passwords in a row</strong>, Sky Bridge automatically replaces the password. Anyone trying
         to guess has to start again against a new one.
       </p>
     ),
@@ -104,7 +104,7 @@ export default function SecurityPage() {
       <PageHeader
         eyebrow="Security"
         title="Private by design. The person at the computer stays in charge."
-        lead="A plain-language overview of how Vatt protects a session."
+        lead="A plain-language overview of how Sky Bridge protects a session."
       />
       <div className="container-x grid gap-12 py-14 lg:grid-cols-[1fr_20rem]">
         <div>
@@ -125,7 +125,7 @@ export default function SecurityPage() {
               What the relay server can and cannot see
             </h2>
             <p className="mt-3 max-w-2xl text-muted">
-              Vatt connects the two computers through a relay server. Because the session is end-to-end encrypted, the
+              Sky Bridge connects the two computers through a relay server. Because the session is end-to-end encrypted, the
               relay only handles what it needs to put the two computers in touch.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">

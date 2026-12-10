@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Callout, DownloadButton, PageHeader, PlatformBadges, Steps } from "@/components/ui";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { hasChecksum, site } from "@/config/site";
@@ -7,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download for Windows",
-  description: `Download Vatt ${site.downloadVersion} for Windows 10 and 11. A single ${site.downloadSizeMB} MB .exe, no installer and no sign-up.`,
+  description: `Download Sky Bridge ${site.downloadVersion} for Windows 10 and 11. A single ${site.downloadSizeMB} MB .exe, no installer and no sign-up.`,
   path: "/download/",
 });
 
@@ -16,7 +15,7 @@ export default function DownloadPage() {
     <>
       <PageHeader
         eyebrow="Download"
-        title="Vatt for Windows"
+        title="Sky Bridge for Windows"
         lead={`One small .exe, about ${site.downloadSizeMB} MB. No installer and no sign-up.`}
       />
 
@@ -72,7 +71,7 @@ export default function DownloadPage() {
                   },
                   {
                     title: "Share your ID and password",
-                    body: "Vatt shows a 9-digit ID and a 12-character password for this computer. Use the copy buttons to send them to the person who will connect.",
+                    body: "Sky Bridge shows a 9-digit ID and a 12-character password for this computer. Use the copy buttons to send them to the person who will connect.",
                   },
                   {
                     title: "Or connect to someone else",
@@ -84,7 +83,7 @@ export default function DownloadPage() {
             <div className="mt-6">
               <Callout title="Why does Windows warn me?">
                 <p>
-                  Vatt is new and not yet code-signed, so Windows SmartScreen does not recognise it and may warn
+                  Sky Bridge is new and not yet code-signed, so Windows SmartScreen does not recognise it and may warn
                   you. Click <strong>More info → Run anyway</strong> to start it.
                   {hasChecksum && " You can compare the SHA-256 checksum above to make sure the file is the one we published."}
                 </p>
@@ -92,14 +91,13 @@ export default function DownloadPage() {
             </div>
           </section>
 
-          {/* Meeting mode setup */}
+          {/* Meeting microphone setup */}
           <section aria-labelledby="meet-setup">
             <h2 id="meet-setup" className="text-2xl font-bold">
-              Set up meeting mode
+              Bring your microphone into a meeting
             </h2>
             <p className="mt-3 text-muted">
-              Your microphone and camera each need one step, done once, on the{" "}
-              <strong className="text-fg">remote computer</strong>.
+              One step, done once, on the <strong className="text-fg">remote computer</strong>.
             </p>
             <div className="mt-6">
               <Steps
@@ -117,23 +115,9 @@ export default function DownloadPage() {
                       </>
                     ),
                   },
-                  {
-                    title: "Camera: Install Vatt Camera (Windows 11)",
-                    body: (
-                      <>
-                        On a Windows 11 remote computer, use the <strong>Install Vatt Camera</strong> button in Vatt once. In
-                        the meeting app there, choose <strong>“Vatt Camera”</strong> as the camera.
-                      </>
-                    ),
-                  },
                 ]}
               />
             </div>
-            <p className="mt-4">
-              <Link href="/meetings/" className="link">
-                More about meeting mode
-              </Link>
-            </p>
           </section>
         </div>
 
@@ -155,10 +139,6 @@ export default function DownloadPage() {
               <li>
                 <strong>Meeting microphone</strong>
                 <span className="block text-muted">VB-Cable installed once on the remote computer.</span>
-              </li>
-              <li>
-                <strong>Meeting camera</strong>
-                <span className="block text-muted">Windows 11 and a one-time camera install on the remote computer.</span>
               </li>
             </ul>
           </section>

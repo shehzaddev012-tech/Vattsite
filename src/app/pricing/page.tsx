@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description: `Vatt plans: Free for personal use, Pro and Team. ${pricingNote}`,
+  description: `Sky Bridge plans: Free for personal use, Pro and Team. ${pricingNote}`,
   path: "/pricing/",
 });
 

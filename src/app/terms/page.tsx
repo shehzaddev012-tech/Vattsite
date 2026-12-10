@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of use (draft)",
-  description: `Draft terms of use for Vatt by ${site.company}. To be reviewed.`,
+  description: `Draft terms of use for Sky Bridge by ${site.company}. To be reviewed.`,
   path: "/terms/",
 });
 
@@ -14,13 +14,13 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of use">
       <p>
-        These terms apply to the Vatt app and this website, provided by {site.company}. By using Vatt you agree to them.
+        These terms apply to the Sky Bridge app and this website, provided by {site.company}. By using Sky Bridge you agree to them.
       </p>
 
-      <h2>Using Vatt</h2>
+      <h2>Using Sky Bridge</h2>
       <ul>
         <li>Only connect to computers you are allowed to access, and only with the consent of the person responsible.</li>
-        <li>Do not use Vatt for anything illegal, or to access, watch or control someone without their knowledge.</li>
+        <li>Do not use Sky Bridge for anything illegal, or to access, watch or control someone without their knowledge.</li>
         <li>Keep your ID and password to yourself unless you want someone to connect.</li>
       </ul>
 
@@ -32,12 +32,12 @@ export default function TermsPage() {
 
       <h2>The software</h2>
       <p>
-        Vatt is new software, provided “as is”. We work to keep it reliable and secure, but we cannot promise it will
+        Sky Bridge is new software, provided “as is”. We work to keep it reliable and secure, but we cannot promise it will
         be free of errors or available at all times.
       </p>
 
       <h2>Liability</h2>
-      <p>To the extent the law allows, {site.company} is not liable for indirect or consequential losses from using Vatt.</p>
+      <p>To the extent the law allows, {site.company} is not liable for indirect or consequential losses from using Sky Bridge.</p>
 
       <h2>Contact</h2>
       <p>
