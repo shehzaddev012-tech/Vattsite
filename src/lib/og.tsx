@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { bridgeGlyph } from "@/components/Logo";
 import { site } from "@/config/site";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -8,10 +9,10 @@ export const ogSize = { width: 1200, height: 630 };
  * by src/app/og/[image]/route.tsx.
  */
 export const ogPages = {
-  home: ["Remote desktop that keeps up on slow internet.", "Private and end-to-end encrypted."],
+  home: ["Remote desktop that stays under your control.", "Your own password. Allow once. End-to-end encrypted."],
   download: ["Download Sky Bridge for Windows", "One small .exe, about 4 MB. No installer, no sign-up."],
-  features: ["Features", "Responsive on slow links. Encrypted. Consent first."],
-  security: ["Security", "End-to-end encrypted. Consent first. The person at the computer stays in control."],
+  features: ["Features", "Responsive on slow links. Encrypted. Allow once, remembered after that."],
+  security: ["Security", "Your own password. Approval on first connection. An emergency hotkey that ends everything."],
   pricing: ["Pricing", "Payments open soon. Join the waitlist and we will email you first."],
   help: ["Help", "Getting started and troubleshooting."],
   privacy: ["Privacy policy", "Draft – to be reviewed."],
@@ -45,17 +46,9 @@ export function renderOg(title: string, subtitle: string) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="72" height="72" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="7" fill="#14161a" />
-            <path
-              d="M7.5 8.5 L16 24 L24.5 8.5"
-              fill="none"
-              stroke="#ffb224"
-              strokeWidth="4.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            {bridgeGlyph()}
           </svg>
-          <div style={{ fontSize: 56, fontWeight: 800, letterSpacing: -2 }}>vatt</div>
+          <div style={{ fontSize: 56, fontWeight: 800, letterSpacing: -2 }}>Sky Bridge</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>
@@ -63,8 +56,8 @@ export function renderOg(title: string, subtitle: string) {
           </div>
           <div style={{ fontSize: 32, color: "#a6aab2", maxWidth: 980, lineHeight: 1.3 }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#ffb224" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#ffb224" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#8fb4ff" }}>
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#4d8bff" }} />
           {`Remote desktop for Windows · by ${site.company}`}
         </div>
       </div>

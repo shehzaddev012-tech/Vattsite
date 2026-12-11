@@ -5,6 +5,8 @@
  * other person's screen. Reduced motion shows the connected state directly.
  * The IDs and password shown are made-up examples.
  */
+import { bridgeGlyph } from "./Logo";
+
 export function AppMock() {
   const dots = Array.from({ length: 12 }, (_, i) => i);
   return (
@@ -14,8 +16,7 @@ export function AppMock() {
         <div className="flex items-center justify-between border-b border-[#23262c] px-4 py-2.5">
           <div className="flex items-center gap-2 text-[13px] font-semibold">
             <svg width="16" height="16" viewBox="0 0 32 32">
-              <rect width="32" height="32" rx="7" fill="#1b1e23" />
-              <path d="M7.5 8.5 L16 24 L24.5 8.5" fill="none" stroke="#ffb224" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+              {bridgeGlyph()}
             </svg>
             Sky Bridge
           </div>
@@ -41,7 +42,7 @@ export function AppMock() {
               </div>
               <p className="mt-3 text-[11px] text-[#8a8f99]">Password</p>
               <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="font-mono text-[15px] tracking-wide">hT4q9wLmRz2e</span>
+                <span className="font-mono text-[15px] tracking-wide">MYHOUSE2026</span>
                 <CopyChip />
               </div>
             </div>
@@ -59,11 +60,11 @@ export function AppMock() {
                   />
                 ))}
               </div>
-              <div className="mock-connect mt-3 flex h-9 items-center justify-center rounded-md bg-[#ffb224] text-sm font-semibold text-[#1b1300]">
+              <div className="mock-connect mt-3 flex h-9 items-center justify-center rounded-md bg-[#2f6fed] text-sm font-semibold text-white">
                 Connect
               </div>
               <p className="relative mt-2 h-4 text-[11px]">
-                <span className="mock-status-waiting absolute inset-0 text-[#8a8f99]">Waiting for them to click Yes…</span>
+                <span className="mock-status-waiting absolute inset-0 text-[#8a8f99]">Waiting for them to click Allow…</span>
                 <span className="mock-status-connected absolute inset-0 text-[#4cc47a]">● Connected · end-to-end encrypted</span>
               </p>
             </div>
@@ -85,7 +86,7 @@ export function AppMock() {
                   <div className="h-1.5 w-3/4 rounded bg-black/15" />
                   <div className="h-1.5 w-1/2 rounded bg-black/15" />
                   <div className="h-1.5 w-2/3 rounded bg-black/15" />
-                  <div className="mt-2 h-8 rounded bg-[#ffb224]/40" />
+                  <div className="mt-2 h-8 rounded bg-[#2f6fed]/40" />
                 </div>
               </div>
               <div className="absolute right-[7%] top-[30%] w-[38%] rounded-md bg-[#262a31] shadow-lg">

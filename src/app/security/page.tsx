@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Security",
   description:
-    "How Sky Bridge protects a session: generated passwords, end-to-end encryption with Noise and Argon2, consent before access, a visible session bar, local priority, and automatic password change.",
+    "How Sky Bridge protects a session: your own permanent password, end-to-end encryption with Noise and Argon2, approval on the first connection, an emergency hotkey, local priority, and a lockout against guessing.",
   path: "/security/",
 });
 
@@ -14,14 +14,18 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
   {
     id: "id-password",
     icon: "key",
-    title: "An ID and a password, made by Sky Bridge",
+    title: "An ID from Sky Bridge, a password from you",
     body: (
       <>
         <p>
-          Each computer gets a <strong>9-digit ID</strong> and a <strong>12-character password</strong>. Sky Bridge
-          generates both. You cannot set a weak password, because you do not choose it.
+          Each computer gets a <strong>9-digit ID</strong> from Sky Bridge. The <strong>password is yours</strong>: set it
+          in the Sky Bridge window (8 to 24 letters and digits) and it stays exactly as it is, across sessions and
+          restarts, until you change it. Changing it asks for the current password first.
         </p>
-        <p>To connect, the other person needs both: they type the ID and password and press Connect.</p>
+        <p>
+          The password is stored sealed with Windows DPAPI for your Windows account and never leaves the computer. To
+          connect, the other person needs both the ID and the password.
+        </p>
       </>
     ),
   },
@@ -45,16 +49,19 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
   {
     id: "consent",
     icon: "consent",
-    title: "Nothing happens without a Yes",
+    title: "The first connection needs an Allow",
     body: (
       <>
         <p>
-          By default, the person at the shared computer must click <strong>Yes</strong> before anyone can see or
-          control it.
+          A viewer that knows the password is still not let in on its own. The first time it connects, the person at
+          the shared computer must click <strong>Allow</strong>. Sky Bridge then remembers that viewer by its key (the
+          same key it proved in the encrypted handshake), so it can connect again with the password without another
+          prompt.
         </p>
         <p>
-          Unattended access, where no prompt appears, is an opt-in setting. It is off unless you turn it on, and Sky Bridge
-          shows a warning when you do.
+          Approval is specific to that viewer. A different computer that knows the password is asked about separately.
+          Every approved viewer is listed in the window and can be <strong>removed</strong> at any time; it is then
+          asked about again.
         </p>
       </>
     ),
@@ -62,15 +69,19 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
   {
     id: "session-bar",
     icon: "eye",
-    title: "A session bar you cannot miss",
+    title: "Disconnect at any moment",
     body: (
       <>
         <p>
-          While a session runs, a <strong>red bar</strong> on the shared computer shows who is connected. It has a{" "}
-          <strong>Disconnect</strong> button, also available as <span className="kbd">Ctrl</span>+
-          <span className="kbd">Alt</span>+<span className="kbd">F12</span>.
+          While a session runs, the Sky Bridge window comes to the front and shows who is connected, with a{" "}
+          <strong>Disconnect</strong> button. The tray menu has a Disconnect everyone item too.
         </p>
-        <p>Only the person at that computer can press it. The remote person cannot press it for them.</p>
+        <p>
+          The <strong>emergency hotkey</strong>, <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+
+          <span className="kbd">F12</span> by default and changeable in the window, ends every session immediately, stops
+          remote input, and refuses new connections (approved viewers included) until you click Resume or five minutes
+          pass. Sky Bridge keeps running, so a fresh connection works again afterwards.
+        </p>
       </>
     ),
   },
@@ -88,11 +99,11 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
   {
     id: "password-change",
     icon: "refresh",
-    title: "Guessing stops itself",
+    title: "Guessing is slowed down",
     body: (
       <p>
-        After <strong>five wrong passwords in a row</strong>, Sky Bridge automatically replaces the password. Anyone trying
-        to guess has to start again against a new one.
+        Every wrong password costs a second, and after <strong>five wrong passwords in a row</strong> the computer
+        refuses connections for a minute. The password itself never changes on its own: only you change it.
       </p>
     ),
   },

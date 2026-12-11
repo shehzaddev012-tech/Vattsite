@@ -1,8 +1,8 @@
 {
-  "name": "vatt-website",
+  "name": "skybridge-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Marketing and download website for Vatt, a remote desktop app by Reborn. Static Next.js export.",
+  "description": "Marketing and download website for Sky Bridge, a remote desktop app by Reborn. Static Next.js export.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

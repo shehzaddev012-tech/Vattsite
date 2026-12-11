@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { AppMock } from "@/components/AppMock";
 import { ArrowLink, DownloadButton, Icon, PlatformBadges, SectionHeading, type IconName } from "@/components/ui";
+import { SkyBridgeIcon } from "@/components/Logo";
 import { formatPrice, plans, pricingNote } from "@/config/pricing";
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -28,8 +29,8 @@ const features: { icon: IconName; title: string; body: string }[] = [
   },
   {
     icon: "consent",
-    title: "Consent and a visible bar",
-    body: "They click Yes before anyone sees their screen. A red bar shows who is connected, with a Disconnect button.",
+    title: "Allow once, then remembered",
+    body: "The first time someone connects, the person at that computer clicks Allow. Approved viewers connect again with the password without another prompt, and can be removed at any time.",
   },
   {
     icon: "sharp",
@@ -44,7 +45,7 @@ const features: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "box",
     title: "No install, no sign-up",
-    body: "One small .exe, about 4 MB, for Windows 10 and 11. Open it and you are ready.",
+    body: "One small .exe for Windows 10 and 11. Open it, set your own password, and you are ready. It runs quietly in the tray.",
   },
 ];
 
@@ -60,11 +61,11 @@ export default function Home() {
             <p className="eyebrow">Remote desktop for Windows</p>
             <h1 className="mt-4 text-[2.5rem] leading-[1.05] font-extrabold sm:text-6xl">
               Remote desktop that keeps up on slow internet,{" "}
-              <span className="text-accent-text">stays private</span>, and joins your meetings.
+              <span className="text-accent-text">stays private</span>, and stays under your control.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted">
-              Share a 9-digit ID and a password. They click Yes. You are in, end-to-end encrypted, with a
-              single {site.downloadSizeMB} MB app and no account.
+              Share a 9-digit ID and your password. They click Allow once. You are in, end-to-end encrypted, with
+              a single {site.downloadSizeMB} MB app and no account.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <DownloadButton />
@@ -88,9 +89,9 @@ export default function Home() {
           <SectionHeading eyebrow="How it works" title="Three steps. No accounts." />
           <ol className="mt-10 grid gap-5 md:grid-cols-3" id="how-steps">
             {[
-              { t: "Open Sky Bridge", b: "Run vatt.exe on both computers. Each one shows its own ID and password." },
-              { t: "Share ID and password", b: "Copy them with one click and send them. The other person types them in and presses Connect." },
-              { t: "They click Yes", b: "Nothing is shared until the person at that computer agrees. Then you see and control their screen." },
+              { t: "Open Sky Bridge", b: `Run ${site.downloadFileName} on both computers. Each one shows its own ID, and you set your own password that stays until you change it.` },
+              { t: "Share ID and password", b: "Copy the ID with one click and send it with the password. The other person types them in and presses Connect." },
+              { t: "They click Allow, once", b: "Nothing is shared until the person at that computer agrees. Next time, the same viewer connects straight away." },
             ].map((s, i) => (
               <li key={s.t} className="card p-6">
                 <span className="font-mono text-sm font-bold text-accent-text">0{i + 1}</span>
@@ -175,10 +176,10 @@ export default function Home() {
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
-              { i: "key" as const, t: "Strong passwords only", b: "Sky Bridge generates a 12-character password. Nobody can pick a weak one." },
+              { i: "key" as const, t: "Your own password", b: "Set it once; it stays until you change it. Stored sealed with Windows DPAPI, never sent to a server." },
               { i: "lock" as const, t: "Encrypted end to end", b: "Noise protocol, with the password stretched by Argon2 into the key." },
               { i: "hand" as const, t: "Local input wins", b: "Your own mouse and keyboard always take priority over the remote person." },
-              { i: "refresh" as const, t: "Guessing stops itself", b: "Five wrong passwords in a row and Sky Bridge replaces the password." },
+              { i: "refresh" as const, t: "Emergency hotkey", b: "Ctrl+Shift+F12 (or a combination you choose) ends every session at once and blocks new ones until you resume." },
             ].map((x) => (
               <li key={x.t} className="card p-5">
                 <Icon name={x.i} className="h-6 w-6 text-accent-text" />
@@ -214,7 +215,8 @@ export default function Home() {
       {/* Final CTA */}
       <section className="relative overflow-hidden border-t border-line bg-mock py-24 text-mock-fg">
         <div className="container-x relative text-center">
-          <h2 className="mx-auto max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          <SkyBridgeIcon size={56} className="mx-auto" />
+          <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold sm:text-5xl">
             Download Sky Bridge. Share an ID. Connect.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-[#a6aab2]">
@@ -228,7 +230,7 @@ export default function Home() {
           </div>
           <p className="mt-10 text-sm text-[#a6aab2]">
             Made by{" "}
-            <a href={site.companyUrl} className="font-semibold text-[#ffc24f] underline underline-offset-4">
+            <a href={site.companyUrl} className="font-semibold text-[#8fb4ff] underline underline-offset-4">
               {site.company}
             </a>
             . Sky Bridge is our first product.

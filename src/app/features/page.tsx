@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon, PageHeader, type IconName } from "@/components/ui";
+import { SkyBridgeIcon } from "@/components/Logo";
+import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "How Sky Bridge stays responsive on slow internet, keeps sessions end-to-end encrypted, asks for consent, shows a visible session bar, and shares every monitor.",
+    "How Sky Bridge stays responsive on slow internet, keeps sessions end-to-end encrypted, asks for approval once and remembers it, ends everything with one hotkey, and shares every monitor.",
   path: "/features/",
 });
 
@@ -141,32 +143,38 @@ export default function FeaturesPage() {
         <Feature
           id="consent"
           icon="consent"
-          title="Consent first, and a bar you cannot miss"
+          title="Allow once, remembered after that"
           diagram={
             <div className="space-y-4">
               <div className="rounded-lg border border-line bg-bg p-4">
-                <p className="text-sm font-semibold">Allow 731 205 948 to see and control this computer?</p>
+                <p className="text-sm font-semibold">Someone from 203.0.113.7 knows your password and wants to control this computer. Allow?</p>
+                <p className="mt-1 text-xs text-muted">If you allow it, this viewer is remembered and not asked about again.</p>
                 <div className="mt-3 flex gap-2">
-                  <span className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink">Yes</span>
-                  <span className="rounded-md border border-line px-3 py-1.5 text-sm">No</span>
+                  <span className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink">Allow</span>
+                  <span className="rounded-md border border-line px-3 py-1.5 text-sm">Reject</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-md bg-[#d93025] px-3 py-2 text-[13px] font-medium text-white">
-                <span className="truncate">731 205 948 is connected</span>
-                <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[12px] font-semibold text-[#b3261e]">Disconnect</span>
+              <div className="rounded-lg border border-line bg-bg p-3 text-[13px]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted">Approved viewers</p>
+                <p className="mt-2 font-mono">9F3A-C2D1 · from 203.0.113.7 · since 2026-12-11</p>
+                <span className="mt-2 inline-block rounded border border-line px-2 py-0.5 text-xs">Remove</span>
               </div>
-              <p className="text-xs text-muted">Example IDs. Wording in the app may differ.</p>
+              <p className="text-xs text-muted">Example values. Wording in the app may differ.</p>
             </div>
           }
         >
           <p>
-            By default, the person at the shared computer must click <strong>Yes</strong> before anyone can see or
-            control it. Unattended access, with no prompt, is an opt-in setting and comes with a warning.
+            Knowing the password is not enough on its own. The first time a viewer connects, the person at the shared
+            computer must click <strong>Allow</strong>. That viewer is then remembered by its key, and connects again
+            with the password <strong>without another prompt</strong>. Anyone else who has the password is still asked
+            about.
           </p>
           <p>
-            While a session runs, a <strong>red bar</strong> on the shared computer shows who is connected and has a{" "}
-            <strong>Disconnect</strong> button, also on <span className="kbd">Ctrl</span>+<span className="kbd">Alt</span>+
-            <span className="kbd">F12</span>. Only the person at that computer can press it.
+            Approved viewers are listed in the Sky Bridge window, with a <strong>Remove</strong> button to revoke any of
+            them. While a session runs, the window shows who is connected and has a <strong>Disconnect</strong> button.
+            The <strong>emergency hotkey</strong>, <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+
+            <span className="kbd">F12</span> unless you choose another, ends every session at once and blocks new
+            connections until you resume them. Only the person at that computer can do this.
           </p>
           <p>
             Their own mouse and keyboard <strong>always take priority</strong> over the remote person’s.
@@ -229,13 +237,9 @@ export default function FeaturesPage() {
           title="No installer, no sign-up"
           diagram={
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#0b0c0e]">
-                <svg width="36" height="36" viewBox="0 0 32 32">
-                  <path d="M7.5 8.5 L16 24 L24.5 8.5" fill="none" stroke="#ffb224" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
+              <SkyBridgeIcon size={64} />
               <div className="font-mono text-sm">
-                <p>vatt.exe</p>
+                <p>{site.downloadFileName}</p>
                 <p className="text-muted">about 4 MB · Windows 10 and 11</p>
               </div>
             </div>
@@ -243,8 +247,9 @@ export default function FeaturesPage() {
         >
           <p>
             Sky Bridge is a single small <strong>.exe</strong>, about 4 MB, for Windows 10 and 11. There is no installer
-            and no account to create. Each computer gets a 9-digit ID and a 12-character password generated by
-            Sky Bridge, so nobody can choose a weak one.
+            and no account to create. Each computer gets a 9-digit ID, and you set your <strong>own password</strong>: it
+            is stored sealed with Windows DPAPI and stays until you change it. Sky Bridge runs in the tray, can start
+            with Windows, and only one copy runs at a time.
           </p>
         </Feature>
 
@@ -276,7 +281,7 @@ export default function FeaturesPage() {
           title="Small things that help"
           diagram={
             <ul className="grid grid-cols-2 gap-2 text-sm">
-              {["Local-feeling pointer", "Start with Windows", "Tray icon", "Copy ID and password"].map((t) => (
+              {["Local-feeling pointer", "Start with Windows", "Tray icon", "Configurable emergency hotkey"].map((t) => (
                 <li key={t} className="rounded-lg border border-line bg-bg p-3">
                   {t}
                 </li>
@@ -286,8 +291,9 @@ export default function FeaturesPage() {
         >
           <ul>
             <li>A pointer that feels local.</li>
-            <li>Start with Windows, and a tray icon.</li>
-            <li>Copy buttons for the ID and the password.</li>
+            <li>Start with Windows, and a tray icon with a Disconnect everyone item.</li>
+            <li>Copy buttons for the ID and the password, and an eye button to show or hide it.</li>
+            <li>The emergency hotkey can be any combination you choose.</li>
           </ul>
         </Feature>
       </div>

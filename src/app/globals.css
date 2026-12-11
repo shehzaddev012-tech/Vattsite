@@ -10,10 +10,10 @@
   --line: #dcd9d0;
   --fg: #15161a;
   --fg-muted: #555a63;
-  --accent: #ffb224;          /* electric amber, used as a fill */
-  --accent-ink: #1b1300;      /* text on amber */
-  --accent-text: #8a5200;     /* amber-ish text that passes AA on light bg */
-  --accent-soft: #fff1d6;
+  --accent: #2f6fed;          /* sky blue, the same accent as the app; used as a fill */
+  --accent-ink: #ffffff;      /* text on blue */
+  --accent-text: #1d4fc4;     /* blue text that passes AA on light bg */
+  --accent-soft: #e8efff;
   --danger: #c92a1e;
   --danger-ink: #ffffff;
   --ok: #1d7a3e;
@@ -33,10 +33,10 @@
     --line: #2a2e35;
     --fg: #eceae4;
     --fg-muted: #a6aab2;
-    --accent: #ffb224;
-    --accent-ink: #1b1300;
-    --accent-text: #ffc24f;
-    --accent-soft: #2a1f08;
+    --accent: #4d8bff;
+    --accent-ink: #06142e;
+    --accent-text: #8fb4ff;
+    --accent-soft: #10213f;
     --danger: #e0352a;
     --danger-ink: #ffffff;
     --ok: #4cc47a;
@@ -142,7 +142,7 @@ p {
     color: var(--accent-ink);
   }
   .btn-primary:hover {
-    background: #ffc24f;
+    filter: brightness(1.08);
   }
   .btn-secondary {
     background: transparent;
@@ -332,15 +332,15 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   .mock-dot {
-    background: #ffb224;
-    border-color: #ffb224;
+    background: var(--accent);
+    border-color: var(--accent);
   }
 }
 
 @keyframes dot-fill {
   to {
-    background: #ffb224;
-    border-color: #ffb224;
+    background: var(--accent);
+    border-color: var(--accent);
   }
 }
 @keyframes connect-press {

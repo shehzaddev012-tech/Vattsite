@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { bridgeGlyph } from "@/components/Logo";
 
 export const dynamic = "force-static";
 
@@ -10,26 +11,9 @@ export async function GET() {
   const png = new Uint8Array(
     await new ImageResponse(
       (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "#0b0c0e",
-            borderRadius: 7,
-          }}
-        >
+        <div style={{ width: "100%", height: "100%", display: "flex" }}>
           <svg width="32" height="32" viewBox="0 0 32 32">
-            <path
-              d="M7.5 8.5 L16 24 L24.5 8.5"
-              fill="none"
-              stroke="#ffb224"
-              strokeWidth="4.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            {bridgeGlyph()}
           </svg>
         </div>
       ),

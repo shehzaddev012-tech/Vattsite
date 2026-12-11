@@ -28,10 +28,14 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
     title: "“Wrong password”",
     body: (
       <ul>
-        <li>The password is 12 characters, made by Sky Bridge. Copy and paste it instead of typing it from a photo or a call.</li>
+        <li>The password is the one set in the other person’s Sky Bridge window (8 to 24 letters and digits; case, spaces and dashes do not matter). Ask them to check it with the eye button.</li>
         <li>
-          After <strong>five wrong passwords in a row</strong>, Sky Bridge replaces the password automatically. Ask the other
-          person for the new one shown in their Sky Bridge window.
+          After <strong>five wrong passwords in a row</strong>, that computer refuses connections for a minute. Wait, then
+          try again with the right password.
+        </li>
+        <li>
+          If the other person pressed the emergency hotkey, their computer refuses connections until they click{" "}
+          <strong>Resume</strong> (or five minutes pass).
         </li>
       </ul>
     ),
@@ -96,15 +100,15 @@ export default function HelpPage() {
                   },
                   {
                     title: "Share the ID and password",
-                    body: "The person who needs help sends their 9-digit ID and 12-character password. The copy buttons make this easy.",
+                    body: "The person who needs help sends their 9-digit ID and the password they set. The copy buttons make this easy.",
                   },
                   {
                     title: "Connect",
                     body: "Type the ID and password and press Connect.",
                   },
                   {
-                    title: "They click Yes",
-                    body: "A red bar on their screen shows the session. They can press Disconnect, or Ctrl+Alt+F12, at any time.",
+                    title: "They click Allow (the first time)",
+                    body: "Next time you connect from the same computer, no prompt is needed. Their window shows the session, and they can press Disconnect, or Ctrl+Shift+F12, at any time.",
                   },
                 ]}
               />

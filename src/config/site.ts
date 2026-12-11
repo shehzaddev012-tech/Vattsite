@@ -14,14 +14,14 @@ export const site = {
 
   /**
    * Download link for the Windows app. Relative: the file is uploaded to the
-   * same server, next to the built site, at /download/vatt.exe.
+   * same server, next to the built site, at /download/skybridge.exe.
    */
-  downloadUrl: "/download/vatt.exe",
-  downloadFileName: "vatt.exe",
+  downloadUrl: "/download/skybridge.exe",
+  downloadFileName: "skybridge.exe",
   downloadVersion: "0.1.0",
   downloadSizeMB: 4,
-  /** SHA-256 of the current vatt.exe. "TODO" hides the value on the download page. */
-  downloadSha256: "7f78d1c552f2e7d6b979683c9994b0993e05805347f419a57c3b0f7b37610693",
+  /** SHA-256 of the current skybridge.exe. "TODO" hides the value on the download page. */
+  downloadSha256: "3d14a284e9c1410e6333abf5eddec98e5bfb08fb06c8ae67ffccbf0f38aaf3e7",
 
   // TODO(owner): replace with the real contact address before launch.
   contactEmail: "hello@trademint.online",
@@ -47,9 +47,9 @@ export const site = {
   vbCableUrl: "https://vb-audio.com/Cable/",
 
   /** Short descriptions reused in metadata. */
-  tagline: "Remote desktop that stays quick on slow internet, and stays private.",
+  tagline: "Remote desktop that stays quick on slow internet, and stays under your control.",
   description:
-    "Sky Bridge is a small, end-to-end encrypted remote desktop app for Windows. No installer, no sign-up. Responsive on slow internet, with clipboard sync, file transfer and multi-monitor support.",
+    "Sky Bridge is a small, end-to-end encrypted remote desktop app for Windows. No installer, no sign-up. You set your own password, approve a viewer once, and an emergency hotkey ends every session at once.",
 } as const;
 
 export type Site = typeof site;

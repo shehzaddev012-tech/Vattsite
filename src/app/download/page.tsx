@@ -59,7 +59,7 @@ export default function DownloadPage() {
             <div className="mt-6">
               <Steps
                 items={[
-                  { title: "Download vatt.exe", body: "Save it anywhere, for example your Desktop. There is nothing to install." },
+                  { title: `Download ${site.downloadFileName}`, body: "Save it anywhere, for example your Desktop. There is nothing to install." },
                   {
                     title: "Open it",
                     body: (
@@ -70,12 +70,12 @@ export default function DownloadPage() {
                     ),
                   },
                   {
-                    title: "Share your ID and password",
-                    body: "Sky Bridge shows a 9-digit ID and a 12-character password for this computer. Use the copy buttons to send them to the person who will connect.",
+                    title: "Set your password, then share your ID",
+                    body: "Sky Bridge shows a 9-digit ID for this computer. Set your own password under Change password; it stays until you change it. Send the ID and password to the person who will connect.",
                   },
                   {
                     title: "Or connect to someone else",
-                    body: "Type their ID and password and press Connect. They click Yes on their side, and you see their screen.",
+                    body: "Type their ID and password and press Connect. The first time, they click Allow on their side; after that you connect straight away.",
                   },
                 ]}
               />

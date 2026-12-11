@@ -1,6 +1,6 @@
-# Vatt website
+# Sky Bridge website
 
-Marketing and download site for **Vatt**, the remote desktop app by Reborn.
+Marketing and download site for **Sky Bridge**, the remote desktop app by Reborn.
 Served at **https://vatt.trademint.online**. Built with Next.js (App Router,
 TypeScript) and Tailwind CSS, exported as a fully static site into `out/`.
 
@@ -23,9 +23,9 @@ All owner-editable values live in two files. Components only read from them.
 | --- | --- |
 | `company`, `companyUrl` | Company name and site ("made by Reborn" links). |
 | `productUrl` | This site's address. Used for canonical URLs, sitemap, robots and OG tags. |
-| `downloadUrl` | Link on every Download button. Currently `/download/vatt.exe` (same host). |
+| `downloadUrl` | Link on every Download button. Currently `/download/skybridge.exe` (same host). |
 | `downloadVersion`, `downloadSizeMB` | Shown on the download page and footer. |
-| `downloadSha256` | SHA-256 of the current `vatt.exe`. While it is `"TODO"` the page says "Not published yet". Get it with `Get-FileHash .\vatt.exe -Algorithm SHA256`. |
+| `downloadSha256` | SHA-256 of the current `skybridge.exe`. While it is `"TODO"` the page says "Not published yet". Get it with `Get-FileHash .\skybridge.exe -Algorithm SHA256`. |
 | `contactEmail` | Footer, help, legal pages and the waitlist `mailto:` fallback. **TODO(owner): replace `hello@trademint.online`.** |
 | `waitlistEndpoint` | Form service URL (Formspree, Getform, ...). The waitlist and "Notify me" forms POST JSON `{name, email, plan, os, source}` to it. Empty = the form opens the visitor's email app addressed to `contactEmail`. |
 | `analytics.plausibleDomain` | Empty = no analytics. Set to `vatt.trademint.online` to load Plausible (cookie-free). |
@@ -59,16 +59,16 @@ python -m http.server 8080 --directory out
 
 ## The download file
 
-`vatt.exe` is **not** part of this project. Upload it to the server so it is
-served at `/download/vatt.exe`, i.e. next to the built `download/index.html`:
+`skybridge.exe` is **not** part of this project. Upload it to the server so it is
+served at `/download/skybridge.exe`, i.e. next to the built `download/index.html`:
 
 ```
 <site root>/download/index.html   (from out/)
-<site root>/download/vatt.exe     (uploaded by you)
+<site root>/download/skybridge.exe     (uploaded by you)
 ```
 
-When you redeploy `out/`, do not delete `download/vatt.exe` (for example, do not
-use `rsync --delete` without `--exclude download/vatt.exe`). After uploading a
+When you redeploy `out/`, do not delete `download/skybridge.exe` (for example, do not
+use `rsync --delete` without `--exclude download/skybridge.exe`). After uploading a
 new build, update `downloadVersion`, `downloadSizeMB` and `downloadSha256` in
 `site.ts` and rebuild.
 
@@ -87,8 +87,8 @@ vatt.trademint.online {
         rewrite * /404.html
         file_server
     }
-    @exe path /download/vatt.exe
-    header @exe Content-Disposition "attachment; filename=vatt.exe"
+    @exe path /download/skybridge.exe
+    header @exe Content-Disposition "attachment; filename=skybridge.exe"
 }
 ```
 
@@ -101,9 +101,9 @@ server {
     index index.html;
     error_page 404 /404.html;
     location / { try_files $uri $uri/ =404; }
-    location = /download/vatt.exe {
+    location = /download/skybridge.exe {
         types { application/octet-stream exe; }
-        add_header Content-Disposition 'attachment; filename="vatt.exe"';
+        add_header Content-Disposition 'attachment; filename="skybridge.exe"';
     }
     # listen 443 ssl; ... (certbot or your existing TLS config)
 }
