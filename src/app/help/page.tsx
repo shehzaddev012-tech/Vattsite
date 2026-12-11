@@ -34,8 +34,8 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
           try again with the right password.
         </li>
         <li>
-          If the other person pressed the emergency hotkey, their computer refuses connections until they click{" "}
-          <strong>Resume</strong> (or five minutes pass).
+          If the other person pressed the emergency hotkey, every session was ended. Just click Connect again to
+          reconnect.
         </li>
       </ul>
     ),

@@ -170,11 +170,16 @@ export default function FeaturesPage() {
             about.
           </p>
           <p>
-            Approved viewers are listed in the Sky Bridge window, with a <strong>Remove</strong> button to revoke any of
-            them. While a session runs, the window shows who is connected and has a <strong>Disconnect</strong> button.
-            The <strong>emergency hotkey</strong>, <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+
-            <span className="kbd">F12</span> unless you choose another, ends every session at once and blocks new
-            connections until you resume them. Only the person at that computer can do this.
+            For a trusted team, access should not keep interrupting the person being helped, so the host shows
+            <strong> no popup, banner or session bar</strong> while an authorized viewer is connected. Control stays with
+            the owner through one thing: the <strong>emergency hotkey</strong>,{" "}
+            <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+<span className="kbd">F12</span> (or a
+            combination you choose). It ends every session at once and stops remote input. The computer keeps running,
+            and a viewer only comes back when someone clicks Connect again.
+          </p>
+          <p>
+            Approved viewers are listed in the Sky Bridge window, each with a <strong>Remove</strong> button. Remove one
+            and it must be allowed again the next time it connects.
           </p>
           <p>
             Their own mouse and keyboard <strong>always take priority</strong> over the remote person’s.

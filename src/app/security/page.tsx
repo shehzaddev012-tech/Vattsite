@@ -67,20 +67,22 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
     ),
   },
   {
-    id: "session-bar",
-    icon: "eye",
-    title: "Disconnect at any moment",
+    id: "emergency-hotkey",
+    icon: "hand",
+    title: "One emergency disconnect, always available",
     body: (
       <>
         <p>
-          While a session runs, the Sky Bridge window comes to the front and shows who is connected, with a{" "}
-          <strong>Disconnect</strong> button. The tray menu has a Disconnect everyone item too.
+          This is a tool for a trusted team, so an authorized teammate should not face popups or banners on every
+          connection. Sky Bridge shows <strong>no session bar, notification or connected-user display</strong> on the
+          host while an approved viewer is connected.
         </p>
         <p>
-          The <strong>emergency hotkey</strong>, <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+
-          <span className="kbd">F12</span> by default and changeable in the window, ends every session immediately, stops
-          remote input, and refuses new connections (approved viewers included) until you click Resume or five minutes
-          pass. Sky Bridge keeps running, so a fresh connection works again afterwards.
+          Control stays with the owner through the <strong>emergency hotkey</strong>,{" "}
+          <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+<span className="kbd">F12</span> (changeable
+          in the window). Pressing it ends every session immediately and stops remote screen, mouse and keyboard. The
+          computer keeps running, nothing reconnects on its own, and a viewer comes back only when someone clicks Connect
+          again. The tray menu has the same Disconnect everyone action.
         </p>
       </>
     ),

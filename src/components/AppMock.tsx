@@ -1,8 +1,8 @@
 /**
  * Stylised mock of the Sky Bridge window, built in HTML/CSS (no screenshots).
  * Animation (CSS only, see globals.css): the password dots fill, Connect is
- * pressed, then the remote screen fades in and the session bar appears on the
- * other person's screen. Reduced motion shows the connected state directly.
+ * pressed, then the remote screen fades in. The host shows no session bar while
+ * connected. Reduced motion shows the connected state directly.
  * The IDs and password shown are made-up examples.
  */
 import { bridgeGlyph } from "./Logo";
@@ -113,13 +113,13 @@ export function AppMock() {
         </div>
       </div>
 
-      {/* The other person's screen: visible session bar */}
+      {/* On the host, nothing is shown while connected: control is the emergency hotkey. */}
       <div className="relative mx-auto -mt-4 w-[92%] overflow-hidden rounded-xl border border-[#2a2e35] bg-[#14161a] text-mock-fg shadow-xl shadow-black/30 sm:absolute sm:-bottom-10 sm:-left-6 sm:mx-0 sm:mt-0 sm:w-72">
         <p className="px-3 pt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8f99]">On their screen</p>
         <div className="px-3 pb-3 pt-2">
-          <div className="mock-sessionbar flex items-center justify-between gap-2 rounded-md bg-[#d93025] px-2.5 py-1.5 text-[11px] font-medium text-white">
-            <span className="truncate">731 205 948 is connected</span>
-            <span className="shrink-0 rounded bg-white/95 px-1.5 py-0.5 text-[10px] font-semibold text-[#b3261e]">Disconnect</span>
+          <div className="mock-sessionbar flex items-center justify-between gap-2 rounded-md border border-[#2a2e35] bg-[#0e1013] px-2.5 py-1.5 text-[11px] font-medium text-[#8a8f99]">
+            <span className="truncate">No popup. No session bar.</span>
+            <span className="shrink-0 rounded bg-[#1b1e23] px-1.5 py-0.5 text-[10px] font-semibold text-[#6b707b]">Ctrl+Shift+F12</span>
           </div>
         </div>
       </div>
