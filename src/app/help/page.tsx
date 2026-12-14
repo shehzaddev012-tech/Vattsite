@@ -101,7 +101,7 @@ export default function HelpPage() {
                   },
                   {
                     title: "They click Allow (the first time)",
-                    body: "Next time you connect from the same computer, no prompt is needed. Their window shows the session, and they can press Disconnect, or Ctrl+Shift+F12, at any time.",
+                    body: "Next time you connect from the same computer, no prompt is needed. The person at that computer can press Ctrl+O on their own keyboard at any time to end every session.",
                   },
                 ]}
               />

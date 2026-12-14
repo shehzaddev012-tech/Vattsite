@@ -173,8 +173,8 @@ export default function FeaturesPage() {
             For a trusted team, access should not keep interrupting the person being helped, so the host shows
             <strong> no popup, banner or session bar</strong> while an authorized viewer is connected. Control stays with
             the owner through one thing: the <strong>emergency hotkey</strong>,{" "}
-            <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+<span className="kbd">F12</span> (or a
-            combination you choose). It ends every session at once and stops remote input. The computer keeps running,
+            <span className="kbd">Ctrl</span>+<span className="kbd">O</span>, pressed on the shared computer's own
+            keyboard. It ends every session at once and stops remote input. The computer keeps running,
             and a viewer only comes back when someone clicks Connect again.
           </p>
           <p>
@@ -294,7 +294,6 @@ export default function FeaturesPage() {
             <li>A pointer that feels local.</li>
             <li>Start with Windows, and a tray icon with a Disconnect everyone item.</li>
             <li>Copy buttons for the ID and the password, and an eye button to show or hide it.</li>
-            <li>The emergency hotkey can be any combination you choose.</li>
           </ul>
         </Feature>
       </div>

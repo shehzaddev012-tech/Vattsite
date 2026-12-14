@@ -119,7 +119,7 @@ export function AppMock() {
         <div className="px-3 pb-3 pt-2">
           <div className="mock-sessionbar flex items-center justify-between gap-2 rounded-md border border-[#2a2e35] bg-[#0e1013] px-2.5 py-1.5 text-[11px] font-medium text-[#8a8f99]">
             <span className="truncate">No popup. No session bar.</span>
-            <span className="shrink-0 rounded bg-[#1b1e23] px-1.5 py-0.5 text-[10px] font-semibold text-[#6b707b]">Ctrl+Shift+F12</span>
+            <span className="shrink-0 rounded bg-[#1b1e23] px-1.5 py-0.5 text-[10px] font-semibold text-[#6b707b]">Ctrl+O</span>
           </div>
         </div>
       </div>

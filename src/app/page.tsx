@@ -170,7 +170,7 @@ export default function Home() {
               { i: "key" as const, t: "Your own password", b: "Set it once; it stays until you change it. Stored sealed with Windows DPAPI, never sent to a server." },
               { i: "lock" as const, t: "Encrypted end to end", b: "Noise protocol, with the password stretched by Argon2 into the key." },
               { i: "hand" as const, t: "Local input wins", b: "Your own mouse and keyboard always take priority over the remote person." },
-              { i: "refresh" as const, t: "Emergency hotkey", b: "Ctrl+Shift+F12 (or a combination you choose) ends every session at once and blocks new ones until you resume." },
+              { i: "refresh" as const, t: "Emergency hotkey", b: "Ctrl+O on the shared computer's own keyboard ends every remote session at once. Reconnecting takes a fresh Connect." },
             ].map((x) => (
               <li key={x.t} className="card p-5">
                 <Icon name={x.i} className="h-6 w-6 text-accent-text" />

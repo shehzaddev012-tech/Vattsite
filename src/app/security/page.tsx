@@ -79,7 +79,7 @@ const sections: { id: string; icon: IconName; title: string; body: React.ReactNo
         </p>
         <p>
           Control stays with the owner through the <strong>emergency hotkey</strong>,{" "}
-          <span className="kbd">Ctrl</span>+<span className="kbd">Shift</span>+<span className="kbd">F12</span> (changeable
+          <span className="kbd">Ctrl</span>+<span className="kbd">O</span> (pressed
           in the window). Pressing it ends every session immediately and stops remote screen, mouse and keyboard. The
           computer keeps running, nothing reconnects on its own, and a viewer comes back only when someone clicks Connect
           again. The tray menu has the same Disconnect everyone action.
