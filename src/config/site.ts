@@ -21,7 +21,7 @@ export const site = {
   downloadVersion: "0.1.0",
   downloadSizeMB: 4,
   /** SHA-256 of the current skybridge.exe. "TODO" hides the value on the download page. */
-  downloadSha256: "e958f86766ff07a4255108f89ab2a4d62a05898cb36b78017fd467862dda2331",
+  downloadSha256: "9765641a71b971c2f319091afe318a791675e687a12726427e81ece391dc1b45",
 
   // TODO(owner): replace with the real contact address before launch.
   contactEmail: "hello@trademint.online",
