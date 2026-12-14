@@ -78,7 +78,7 @@ export default function FeaturesPage() {
             ["picture", "Picture"],
             ["monitors", "Monitors"],
             ["no-install", "No install"],
-            ["meeting", "Meeting mode"],
+            ["meeting", "Remote sound"],
             ["convenience", "Convenience"],
           ].map(([id, label]) => (
             <a key={id} href={`#${id}`} className="rounded-full border border-line px-3 py-1.5 text-muted hover:text-fg">
@@ -260,23 +260,19 @@ export default function FeaturesPage() {
 
         <Feature
           id="meeting"
-          icon="mic"
-          title="Meeting mode"
+          icon="sound"
+          title="Hear the remote computer"
           diagram={
             <ul className="space-y-2 text-sm">
               <li className="flex items-center gap-3 rounded-lg border border-line bg-bg p-3">
-                <Icon name="sound" className="h-5 w-5 text-accent-text" /> Hear the remote meeting
-              </li>
-              <li className="flex items-center gap-3 rounded-lg border border-line bg-bg p-3">
-                <Icon name="mic" className="h-5 w-5 text-accent-text" /> Speak with your microphone
+                <Icon name="sound" className="h-5 w-5 text-accent-text" /> Remote sound on your speakers
               </li>
             </ul>
           }
         >
           <p>
-            Hear the remote computer’s sound, for example a Zoom, Teams or Meet call running there. Speak into that
-            meeting with your own microphone, with echo cancellation and noise suppression (needs the free VB-Cable
-            installed once on the remote computer).
+            The other computer’s sound plays on yours, for example a video or an alert, so you hear what is
+            happening while you work. One click on the toolbar mutes it.
           </p>
         </Feature>
 

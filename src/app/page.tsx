@@ -127,32 +127,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Meeting mode */}
+      {/* Remote sound */}
       <section className="relative overflow-hidden border-y border-line bg-sunk py-24" aria-labelledby="meet-title">
         <div className="container-x max-w-2xl">
-          <p className="eyebrow">Meeting mode</p>
+          <p className="eyebrow">Sound</p>
           <h2 id="meet-title" className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            Hear and speak into a meeting that runs on the other computer.
+            Hear the other computer’s sound, right here.
           </h2>
           <p className="mt-4 text-lg text-muted">
-            The Zoom, Teams or Meet call is open over there. With Sky Bridge you are in it from here.
+            A video, an alert or a call playing over there comes through on your own speakers, so nothing
+            is missed while you work on it. Turn it on or off from the toolbar.
           </p>
           <ul className="mt-8 space-y-5">
             <li className="flex gap-4">
               <Icon name="sound" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
               <div>
                 <h3 className="font-bold">Hear it</h3>
-                <p className="text-muted">The remote computer’s sound plays on your computer.</p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <Icon name="mic" className="mt-0.5 h-6 w-6 shrink-0 text-accent-text" />
-              <div>
-                <h3 className="font-bold">Speak into it</h3>
-                <p className="text-muted">
-                  Your microphone, with echo cancellation and noise suppression. Needs the free VB-Cable
-                  installed once on the remote computer.
-                </p>
+                <p className="text-muted">The remote computer’s sound plays on your computer, one click to mute.</p>
               </div>
             </li>
           </ul>

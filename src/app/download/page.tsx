@@ -90,35 +90,6 @@ export default function DownloadPage() {
               </Callout>
             </div>
           </section>
-
-          {/* Meeting microphone setup */}
-          <section aria-labelledby="meet-setup">
-            <h2 id="meet-setup" className="text-2xl font-bold">
-              Bring your microphone into a meeting
-            </h2>
-            <p className="mt-3 text-muted">
-              One step, done once, on the <strong className="text-fg">remote computer</strong>.
-            </p>
-            <div className="mt-6">
-              <Steps
-                items={[
-                  {
-                    title: "Microphone: install VB-Cable",
-                    body: (
-                      <>
-                        Install the free{" "}
-                        <a href={site.vbCableUrl} className="link" rel="noopener">
-                          VB-Cable
-                        </a>{" "}
-                        once on the remote computer. In the meeting app there, choose <strong>“CABLE Output”</strong> as the
-                        microphone.
-                      </>
-                    ),
-                  },
-                ]}
-              />
-            </div>
-          </section>
         </div>
 
         {/* Sidebar */}
@@ -135,10 +106,6 @@ export default function DownloadPage() {
               <li>
                 <strong>An internet connection</strong>
                 <span className="block text-muted">Clicks stay responsive even on about 1 Mbit/s.</span>
-              </li>
-              <li>
-                <strong>Meeting microphone</strong>
-                <span className="block text-muted">VB-Cable installed once on the remote computer.</span>
               </li>
             </ul>
           </section>

@@ -58,7 +58,7 @@ export const plans: Plan[] = [
     unitYearly: "/ year",
     features: [
       { text: "For professional use" },
-      { text: "Meeting mode" },
+      { text: "Hear remote sound" },
       { text: "Priority support" },
     ],
     cta: "Join the waitlist",

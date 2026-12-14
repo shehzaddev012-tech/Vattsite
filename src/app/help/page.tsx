@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Help",
   description:
-    "Getting started with Sky Bridge, and fixes for common problems: ID not online, wrong password, Windows warning, no sound into the meeting.",
+    "Getting started with Sky Bridge, and fixes for common problems: ID not online, wrong password, Windows warning, no remote sound.",
   path: "/help/",
 });
 
@@ -58,19 +58,12 @@ const problems: { id: string; title: string; body: React.ReactNode }[] = [
   },
   {
     id: "no-sound",
-    title: "No sound into the meeting",
+    title: "Can’t hear the remote computer",
     body: (
       <ul>
-        <li>
-          Install the free{" "}
-          <a href={site.vbCableUrl} className="link" rel="noopener">
-            VB-Cable
-          </a>{" "}
-          on the remote computer (once).
-        </li>
-        <li>In the meeting app on the remote computer, choose <strong>“CABLE Output”</strong> as the microphone.</li>
-        <li>Check that your own microphone works on your computer.</li>
-        <li>Use headphones so the meeting’s sound does not loop back into your microphone.</li>
+        <li>On the remote-screen window, check that the toolbar button says <strong>Sound on</strong>.</li>
+        <li>Turn up the volume on your own computer, and make sure it is not muted.</li>
+        <li>Some computers have no sound playing to send; open a video there to test.</li>
       </ul>
     ),
   },

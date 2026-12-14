@@ -38,7 +38,7 @@ export function PricingTable() {
             >
               {plan.highlighted && (
                 <span className="absolute -top-3 left-6 rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-accent-ink">
-                  Includes meeting mode
+                  Includes remote sound
                 </span>
               )}
               <h3 className="text-xl font-bold">{plan.name}</h3>
